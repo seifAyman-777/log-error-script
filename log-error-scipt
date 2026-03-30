@@ -1,0 +1,23 @@
+#!/bin/bash
+
+LOG_DIR="/var/log/my-app"
+FOUND_FILE=""
+# Loop through all files ending with .log 
+for log_file in "$LOG_DIR"/*.log; do
+
+	echo "scanning file: $log_file "
+# -q (quiet) make grep silent ; with out results
+
+if grep -q "FATAL_ERROR" "$log_file"; then
+	echo "found error in: $log_file"
+	FOUND_FILE="$log_file"
+  break
+fi
+done
+#the script continues here after the break
+if [ -n "FOUND_FILE" ]; then 
+	echo "the first corrupted file is: $FOUND_FILE"
+else
+	echo "no corrupted files found."
+fi
+
